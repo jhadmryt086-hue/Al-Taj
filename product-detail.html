@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوبر ماركت التاج | تفاصيل المنتج</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <style>
+        .product-detail-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .product-image-large {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            background: var(--bg-gray);
+        }
+
+        .product-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .product-price-large {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            font-size: 1.25rem;
+            padding: 0.5rem;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+        }
+
+        @media (min-width: 768px) {
+            .product-grid-layout {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: var(--spacing-2xl);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span class="navbar-brand-icon">👑</span>
+                <span>سوبر ماركت التاج</span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="categories.html">التصنيفات</a></li>
+                <li><a href="products.html">المنتجات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="about.html">من نحن</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <div class="navbar-search">
+                    <input type="text" placeholder="ابحث عن منتج...">
+                    <i class="fas fa-search navbar-search-icon"></i>
+                </div>
+                <div class="navbar-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </div>
+            </div>
+
+            <div class="navbar-toggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container section-padding">
+        <!-- Breadcrumb -->
+        <div class="mb-2 text-secondary">
+            <a href="index.html">الرئيسية</a> /
+            <a href="products.html">المنتجات</a> /
+            <span id="breadcrumb-current">...</span>
+        </div>
+
+        <div class="product-detail-container product-grid-layout" id="product-detail">
+            <!-- Loading State -->
+            <div class="spinner" style="grid-column: 1/-1;"></div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="mt-4">
+            <h2 class="mb-3">منتجات مشابهة</h2>
+            <div class="grid grid-4" id="related-products">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>سوبر ماركت التاج</h3>
+                    <p>وجهتكم الأولى للتسوق في عجة - جنين</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>السياسات</h3>
+                    <ul>
+                        <li><a href="privacy.html">سياسة الخصوصية</a></li>
+                        <li><a href="terms.html">الشروط والأحكام</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © 2026 سوبر ماركت التاج - عجة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            if (!productId) {
+                window.location.href = 'products.html';
+                return;
+            }
+
+            try {
+                const product = await fetchProductById(productId);
+                if (!product) {
+                    document.getElementById('product-detail').innerHTML = `
+                        <div class="alert alert-error text-center w-100" style="grid-column: 1/-1;">
+                            المنتج غير موجود
+                            <br>
+                            <a href="products.html" class="btn btn-primary mt-2">عوجة للمنتجات</a>
+                        </div>`;
+                    return;
+                }
+
+                renderProductDetails(product);
+                loadRelatedProducts(product.category, product._id);
+            } catch (error) {
+                console.error(error);
+                showError(document.getElementById('product-detail'), 'حدث خطأ في تحميل المنتج');
+            }
+        });
+
+        function renderProductDetails(product) {
+            document.getElementById('breadcrumb-current').textContent = product.name;
+            document.title = `${product.name} | سوبر ماركت التاج`;
+
+            const container = document.getElementById('product-detail');
+            container.innerHTML = `
+                <div>
+                    <img src="${product.img}" alt="${product.name}" class="product-image-large" onerror="this.src='https://via.placeholder.com/400'">
+                </div>
+                <div class="product-info">
+                    <span class="badge badge-primary mb-2">${product.category || 'عام'}</span>
+                    <h1>${product.name}</h1>
+                    <div class="product-price-large">${product.price} ₪</div>
+                    
+                    <p class="mb-4 text-justify">
+                        ${product.description || 'لا يوجد وصف متاح لهذا المنتج.'}
+                    </p>
+
+                    <div class="quantity-control">
+                        <label>الكمية:</label>
+                        <button class="quantity-btn" onclick="adjustQty(-1)">-</button>
+                        <input type="number" id="buy-qty" value="1" min="1" class="quantity-input">
+                        <button class="quantity-btn" onclick="adjustQty(1)">+</button>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg" onclick="addToCartWithQty('${product._id}')">
+                        <i class="fas fa-cart-plus"></i> إضافة إلى السلة
+                    </button>
+                </div>
+            `;
+        }
+
+        async function loadRelatedProducts(category, currentId) {
+            const grid = document.getElementById('related-products');
+            try {
+                const all = await fetchProducts();
+                // Filter by category and exclude current product
+                const related = all.filter(p => p.category === category && p._id !== currentId).slice(0, 4);
+
+                if (related.length === 0) {
+                    grid.innerHTML = '<p class="text-secondary">لا توجد منتجات مشابهة.</p>';
+                } else {
+                    grid.innerHTML = related.map(p => renderProductCard(p)).join('');
+                }
+            } catch (e) {
+                grid.innerHTML = '';
+            }
+        }
+
+        function adjustQty(delta) {
+            const input = document.getElementById('buy-qty');
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        async function addToCartWithQty(id) {
+            const qty = parseInt(document.getElementById('buy-qty').value);
+            const product = await fetchProductById(id);
+            if (product) {
+                cart.addItem(product, qty);
+            }
+        }
+    </script>
+</body>
+
+</html>

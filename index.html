@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوبر ماركت التاج | فخامة التسوق</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span class="navbar-brand-icon">👑</span>
+                <span>سوبر ماركت التاج</span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="active">الرئيسية</a></li>
+                <li><a href="products.html">المنتجات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="track.html">تتبع طلبك</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+                <li><a href="login.html" class="text-gold">الإدارة</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <div class="navbar-search">
+                    <input type="text" placeholder="ابحث عن منتج...">
+                    <i class="fas fa-search navbar-search-icon"></i>
+                </div>
+                <div class="navbar-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </div>
+            </div>
+
+            <div class="navbar-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content text-center">
+                <h1 class="animate-fade">مرحباً بكم في سوبر ماركت التاج</h1>
+                <p class="animate-fade">الوجهة الأولى للفخامة والجودة في عالم التسوق</p>
+                <div class="hero-buttons">
+                    <a href="products.html" class="btn btn-gold btn-lg">
+                        <i class="fas fa-shopping-bag"></i> تصفح المنتجات
+                    </a>
+                    <a href="#categories" class="btn btn-outline btn-lg">
+                        <i class="fas fa-th-large"></i> الأقسام
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="section-padding" style="padding: 4rem 0;">
+        <div class="container">
+            <div class="section-header text-center mb-4">
+                <h2 class="text-primary">أقسام المتجر</h2>
+                <div style="width: 80px; height: 3px; background: var(--secondary); margin: 0 auto 1rem;"></div>
+                <p>تصفح منتجاتنا المميزة حسب القسم</p>
+            </div>
+
+            <div class="grid grid-4" id="categories-grid">
+                <!-- 1. تموين -->
+                <div class="category-card" onclick="window.location.href='products.html?category=تموين'">
+                    <div class="category-card-icon"><i class="fas fa-boxes"></i></div>
+                    <h3 class="category-card-title">تموين</h3>
+                    <p class="category-card-count">أرز، زيوت، بقوليات</p>
+                </div>
+
+                <!-- 2. الثلاجة -->
+                <div class="category-card" onclick="window.location.href='products.html?category=الثلاجة'">
+                    <div class="category-card-icon"><i class="fas fa-snowflake"></i></div>
+                    <h3 class="category-card-title">الثلاجة</h3>
+                    <p class="category-card-count">ألبان، أجبان، مشروبات باردة</p>
+                </div>
+
+                <!-- 3. منظفات -->
+                <div class="category-card" onclick="window.location.href='products.html?category=منظفات'">
+                    <div class="category-card-icon"><i class="fas fa-pump-soap"></i></div>
+                    <h3 class="category-card-title">منظفات</h3>
+                    <p class="category-card-count">العناية بالمنزل</p>
+                </div>
+
+                <!-- 4. شكلاطات -->
+                <div class="category-card" onclick="window.location.href='products.html?category=شكلاطات'">
+                    <div class="category-card-icon"><i class="fas fa-candy-cane"></i></div>
+                    <h3 class="category-card-title">شكلاطات</h3>
+                    <p class="category-card-count">حلويات فاخرة</p>
+                </div>
+
+                <!-- 5. مجمدات -->
+                <div class="category-card" onclick="window.location.href='products.html?category=مجمدات'">
+                    <div class="category-card-icon"><i class="fas fa-ice-cream"></i></div>
+                    <h3 class="category-card-title">مجمدات</h3>
+                    <p class="category-card-count">لحوم، خضار مجمدة</p>
+                </div>
+
+                <!-- 6. بلاستيكيات -->
+                <div class="category-card" onclick="window.location.href='products.html?category=بلاستيكيات'">
+                    <div class="category-card-icon"><i class="fas fa-wine-glass-alt"></i></div>
+                    <h3 class="category-card-title">بلاستيكيات</h3>
+                    <p class="category-card-count">أدوات مائدة، أكياس</p>
+                </div>
+
+                <!-- 7. مكسرات -->
+                <div class="category-card" onclick="window.location.href='products.html?category=مكسرات'">
+                    <div class="category-card-icon"><i class="fas fa-cookie-bite"></i></div>
+                    <h3 class="category-card-title">مكسرات</h3>
+                    <p class="category-card-count">تسالي ومكسرات طازجة</p>
+                </div>
+
+                <!-- 8. اكسسوارات -->
+                <div class="category-card" onclick="window.location.href='products.html?category=اكسسوارات'">
+                    <div class="category-card-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3 class="category-card-title">اكسسوارات</h3>
+                    <p class="category-card-count">مستلزمات الهاتف والكمبيوتر</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="section-padding" style="background: var(--bg-secondary); padding: 4rem 0;">
+        <div class="container">
+            <div class="section-header text-center mb-4">
+                <h2 class="text-primary">وصل حديثاً</h2>
+                <div style="width: 80px; height: 3px; background: var(--secondary); margin: 0 auto 1rem;"></div>
+                <p>أحدث المنتجات التي انضمت لمجموعتنا</p>
+            </div>
+
+            <div class="grid grid-4" id="products-grid">
+                <!-- Products will be loaded here dynamically -->
+                <div class="spinner" style="grid-column: 1/-1; margin: 0 auto;"></div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="products.html" class="btn btn-primary btn-lg">
+                    عرض جميع المنتجات <i class="fas fa-arrow-left" style="margin-right: 10px;"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features/Info -->
+    <section class="section-padding" style="padding: 4rem 0;">
+        <div class="container">
+            <div class="grid grid-3">
+                <div class="card text-center"
+                    style="background: linear-gradient(135deg, #0a4d28 0%, #053b1f 100%); color: white;">
+                    <i class="fas fa-shipping-fast"
+                        style="font-size: 3rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                    <h3 style="color: white">سرعة التوصيل</h3>
+                    <p style="color: rgba(255,255,255,0.8)">خدمة توصيل سريعة وآمنة إلى باب منزلك</p>
+                </div>
+                <div class="card text-center" style="border-color: var(--secondary);">
+                    <i class="fas fa-star" style="font-size: 3rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                    <h3>جودة مضمونة</h3>
+                    <p>نضمن لك أفضل جودة لجميع منتجاتنا</p>
+                </div>
+                <div class="card text-center"
+                    style="background: linear-gradient(135deg, #0a4d28 0%, #053b1f 100%); color: white;">
+                    <i class="fas fa-map-marker-alt"
+                        style="font-size: 3rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                    <h3 style="color: white">موقعنا</h3>
+                    <p style="color: rgba(255,255,255,0.8)">جنين، عجة - بجانب المسجد القديم</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>سوبر ماركت التاج</h3>
+                    <p>وجهتكم الأولى للفخامة والجودة في عجة - جنين.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط هامة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="cart.html">السلة</a></li>
+                        <li><a href="admin.html">لوحة التحكم</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <p><i class="fas fa-phone text-gold"></i> 059xxxxxxx</p>
+                    <p><i class="fas fa-map-marker-alt text-gold"></i> جنين، عجة</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © 2026 سوبر ماركت التاج</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Load featured products with limit
+        document.addEventListener('DOMContentLoaded', async () => {
+            const productsGrid = document.getElementById('products-grid');
+            try {
+                const products = await fetchProducts();
+                if (products.length === 0) {
+                    productsGrid.innerHTML = '<p class="text-center w-100">لا توجد منتجات حالياً</p>';
+                    return;
+                }
+                // Show latest 4 products
+                const featuredProducts = products.reverse().slice(0, 4);
+                productsGrid.innerHTML = featuredProducts.map(product => renderProductCard(product)).join('');
+            } catch (error) {
+                console.error(error);
+                productsGrid.innerHTML = '<p class="text-center text-danger">حدث خطأ في التحميل</p>';
+            }
+        });
+    </script>
+
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(10, 77, 40, 0.9), rgba(10, 77, 40, 0.8)), url('supermarket_hero.png');
+            background-size: cover;
+            background-position: center;
+            padding: 8rem 0;
+            color: white;
+            position: relative;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--bg-secondary), transparent);
+        }
+
+        .hero-content h1 {
+            color: white;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+    </style>
+</body>
+
+</html>

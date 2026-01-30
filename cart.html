@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوبر ماركت التاج | سلة التسوق</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <style>
+        .cart-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-table th {
+            background: var(--bg-gray);
+            padding: var(--spacing-md);
+            text-align: right;
+            font-weight: 700;
+        }
+
+        .cart-table td {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--bg-gray);
+            vertical-align: middle;
+        }
+
+        .cart-summary {
+            background: var(--bg-gray);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            height: fit-content;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .summary-total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-top: 1px solid #ccc;
+            padding-top: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        @media (max-width: 768px) {
+            .cart-table thead {
+                display: none;
+            }
+
+            .cart-table tr {
+                display: block;
+                border-bottom: 2px solid var(--bg-gray);
+                padding: var(--spacing-md);
+            }
+
+            .cart-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border: none;
+                padding: var(--spacing-xs) 0;
+            }
+
+            .cart-table td::before {
+                content: attr(data-label);
+                font-weight: 700;
+                margin-left: var(--spacing-md);
+            }
+
+            .cart-layout {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span class="navbar-brand-icon">👑</span>
+                <span>سوبر ماركت التاج</span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="categories.html">التصنيفات</a></li>
+                <li><a href="products.html">المنتجات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="about.html">من نحن</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <div class="navbar-search">
+                    <input type="text" placeholder="ابحث عن منتج...">
+                    <i class="fas fa-search navbar-search-icon"></i>
+                </div>
+                <!-- Navbar Cart is hidden on cart page to avoid redundancy or can stay -->
+                <div class="navbar-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </div>
+            </div>
+
+            <div class="navbar-toggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header" style="background: var(--bg-gray); padding: 2rem 0; margin-bottom: 2rem;">
+        <div class="container">
+            <h1>سلة التسوق</h1>
+        </div>
+    </header>
+
+    <div class="container section-padding mb-4">
+        <div id="cart-empty" class="text-center py-5 hidden">
+            <i class="fas fa-shopping-cart"
+                style="font-size: 4rem; color: var(--text-secondary); margin-bottom: 1rem;"></i>
+            <h2>سلة التسوق فارغة</h2>
+            <p class="mb-4">لم تقم بإضافة أي منتجات إلى السلة بعد.</p>
+            <a href="products.html" class="btn btn-primary">تصفح المنتجات</a>
+        </div>
+
+        <div id="cart-content" class="cart-layout hidden">
+            <!-- Cart Items -->
+            <div class="cart-container">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>المنتج</th>
+                            <th>السعر</th>
+                            <th>الكمية</th>
+                            <th>المجموع</th>
+                            <th>حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items-body">
+                        <!-- Items rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Summary -->
+            <div class="cart-summary">
+                <h3 class="mb-3">ملخص الطلب</h3>
+                <div class="summary-row">
+                    <span>المجموع الفرعي:</span>
+                    <span id="subtotal">0.00 ₪</span>
+                </div>
+                <div class="summary-row">
+                    <span>التوصيل:</span>
+                    <span>10.00 ₪</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>الإجمالي:</span>
+                    <span id="total-price" class="text-primary">0.00 ₪</span>
+                </div>
+
+                <a href="checkout.html" class="btn btn-primary btn-block mt-3">إتمام الطلب</a>
+                <a href="products.html" class="btn btn-outline btn-block mt-2">متابعة التسوق</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>سوبر ماركت التاج</h3>
+                    <p>وجهتكم الأولى للتسوق في عجة - جنين</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>السياسات</h3>
+                    <ul>
+                        <li><a href="privacy.html">سياسة الخصوصية</a></li>
+                        <li><a href="terms.html">الشروط والأحكام</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © 2026 سوبر ماركت التاج - عجة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCartPage();
+
+            // Listen for cart updates
+            window.addEventListener('cartUpdated', renderCartPage);
+        });
+
+        function renderCartPage() {
+            const items = cart.getItems();
+            const emptyState = document.getElementById('cart-empty');
+            const cartContent = document.getElementById('cart-content');
+            const tbody = document.getElementById('cart-items-body');
+            const subtotalEl = document.getElementById('subtotal');
+            const totalEl = document.getElementById('total-price');
+
+            if (items.length === 0) {
+                emptyState.classList.remove('hidden');
+                cartContent.classList.add('hidden');
+                cartContent.classList.remove('visible'); // fail-safe if visible class used
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            cartContent.classList.remove('hidden');
+
+            // Render Items
+            tbody.innerHTML = items.map(item => `
+                <tr>
+                    <td data-label="المنتج">
+                        <div class="flex-center" style="justify-content: flex-start; gap: 10px;">
+                            <img src="${item.img}" alt="${item.name}" style="width: 50px; height: 50px; border-radius: 5px; object-fit: cover;">
+                            <span>${item.name}</span>
+                        </div>
+                    </td>
+                    <td data-label="السعر">${item.price.toFixed(2)} ₪</td>
+                    <td data-label="الكمية">
+                        <div class="flex-center" style="justify-content: flex-start; gap: 5px;">
+                            <button class="quantity-btn" onclick="cart.updateQuantity('${item._id}', ${item.quantity - 1})">-</button>
+                            <span class="quantity-value">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="cart.updateQuantity('${item._id}', ${item.quantity + 1})">+</button>
+                        </div>
+                    </td>
+                    <td data-label="المجموع">${(item.price * item.quantity).toFixed(2)} ₪</td>
+                    <td data-label="حذف">
+                        <button class="btn btn-danger btn-sm" onclick="cart.removeItem('${item._id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Totals
+            const subtotal = cart.getTotal();
+            const delivery = 10;
+            const total = subtotal + delivery;
+
+            subtotalEl.textContent = subtotal.toFixed(2) + ' ₪';
+            totalEl.textContent = total.toFixed(2) + ' ₪';
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوبر ماركت التاج | العروض الخاصة</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .offer-badge-lg {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            /* RTL switch */
+            background: var(--danger);
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 800;
+            z-index: 10;
+            box-shadow: var(--shadow-md);
+            transform: rotate(-10deg);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span class="navbar-brand-icon">👑</span>
+                <span>سوبر ماركت التاج</span>
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="products.html">المنتجات</a></li>
+                <li><a href="offers.html" class="active" style="color: var(--danger)">العروض</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+                <li><a href="login.html" class="text-gold">الإدارة</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <div class="navbar-search">
+                    <input type="text" placeholder="ابحث عن عرض...">
+                    <i class="fas fa-search navbar-search-icon"></i>
+                </div>
+                <div class="navbar-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </div>
+            </div>
+            <div class="navbar-toggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header"
+        style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); padding: 3rem 0; color: white; text-align: center; margin-bottom: 2rem;">
+        <div class="container">
+            <h1 style="color: white; font-size: 3rem;">عروض وتخفيضات</h1>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1.2rem;">أفضل الأسعار لمنتجاتكم المفضلة</p>
+        </div>
+    </header>
+
+    <div class="container section-padding mb-4">
+        <!-- Offers Grid -->
+        <div class="grid grid-4" id="offers-grid">
+            <div class="spinner" style="grid-column: 1/-1;"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>سوبر ماركت التاج</h3>
+                    <p>وجهتكم الأولى للفخامة والجودة.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط هامة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="cart.html">السلة</a></li>
+                        <li><a href="admin.html">لوحة التحكم</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <p><i class="fas fa-phone text-gold"></i> 059xxxxxxx</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © 2026 سوبر ماركت التاج</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const grid = document.getElementById('offers-grid');
+            try {
+                const products = await fetchProducts();
+                // Filter "Offers" - For simulation, we'll take every 3rd product or random ones
+                // Let's pretend products priced > 20 are on offer for a lower price
+
+                const offerProducts = products.filter(p => p.price > 10).map(p => {
+                    return {
+                        ...p,
+                        oldPrice: Math.floor(p.price * 1.2), // Simulate old price
+                        isOffer: true
+                    };
+                });
+
+                if (offerProducts.length === 0) {
+                    grid.innerHTML = '<p class="text-center w-100">لا توجد عروض حالياً.</p>';
+                    return;
+                }
+
+                grid.innerHTML = offerProducts.map(p => `
+                    <div class="product-card">
+                        <div style="position: relative;">
+                            <img src="${p.img}" alt="${p.name}" class="product-card-image" onerror="this.src='https://via.placeholder.com/200'">
+                            <span class="offer-badge-lg">عرض خاص</span>
+                        </div>
+                        <div class="product-card-body">
+                            <div class="product-card-category">${p.category}</div>
+                            <h3 class="product-card-title">${p.name}</h3>
+                            <div class="flex-center" style="justify-content: flex-start; gap: 10px; margin-bottom: 1rem;">
+                                <div class="product-card-price" style="margin:0">${p.price} ₪</div>
+                                <div style="text-decoration: line-through; color: #999; font-size: 1rem;">${p.oldPrice} ₪</div>
+                            </div>
+                            <div class="product-card-actions">
+                                <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); addToCart('${p._id}')">
+                                    🛒 إضافة
+                                </button>
+                                <button class="btn btn-outline btn-sm" style="color: var(--primary); border-color: var(--primary)" onclick="event.stopPropagation(); viewProduct('${p._id}')">
+                                    التفاصيل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (e) {
+                console.error(e);
+                grid.innerHTML = '<p class="text-center text-danger">خطأ في تحميل العروض</p>';
+            }
+        });
+    </script>
+</body>
+
+</html>

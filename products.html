@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوبر ماركت التاج | المنتجات</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <style>
+        .filters-sidebar {
+            background: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--bg-gray);
+            padding-bottom: var(--spacing-md);
+        }
+
+        .filter-group:last-child {
+            border-bottom: none;
+        }
+
+        .filter-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .filter-list {
+            list-style: none;
+        }
+
+        .filter-item {
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            cursor: pointer;
+        }
+
+        .filter-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        @media (min-width: 992px) {
+            .products-layout {
+                display: grid;
+                grid-template-columns: 280px 1fr;
+                gap: var(--spacing-xl);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span class="navbar-brand-icon">👑</span>
+                <span>سوبر ماركت التاج</span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="categories.html">التصنيفات</a></li>
+                <li><a href="products.html" class="active">المنتجات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="about.html">من نحن</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <div class="navbar-search">
+                    <input type="text" placeholder="ابحث عن منتج...">
+                    <i class="fas fa-search navbar-search-icon"></i>
+                </div>
+                <div class="navbar-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </div>
+            </div>
+
+            <div class="navbar-toggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header" style="background: var(--bg-gray); padding: 2rem 0; margin-bottom: 2rem;">
+        <div class="container">
+            <h1>جميع المنتجات</h1>
+            <p>تصفح تشكيلتنا الواسعة من المنتجات عالية الجودة</p>
+        </div>
+    </header>
+
+    <div class="container section-padding">
+        <div class="products-layout">
+            <!-- Sidebar Filters -->
+            <aside class="filters-sidebar">
+                <div class="filter-group">
+                    <h3 class="filter-title">التصنيفات</h3>
+                    <ul class="filter-list" id="category-filters">
+                        <!-- Categories will be loaded dynamically -->
+                        <div class="spinner"></div>
+                    </ul>
+                </div>
+
+                <div class="filter-group">
+                    <h3 class="filter-title">السعر</h3>
+                    <div class="price-range">
+                        <label>من: <input type="number" class="form-input mb-1" id="price-min" placeholder="0"></label>
+                        <label>إلى: <input type="number" class="form-input" id="price-max" placeholder="1000"></label>
+                        <button class="btn btn-primary btn-block mt-2" onclick="applyFilters()">تطبيق</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Products Grid -->
+            <main>
+                <div class="flex-between mb-3">
+                    <p id="products-count">جاري التحميل...</p>
+                    <div class="flex-center gap-sm">
+                        <span>ترتيب حسب:</span>
+                        <select class="form-select" onchange="sortProducts(this.value)">
+                            <option value="default">الافتراضي</option>
+                            <option value="price-asc">السعر: الأقل للأعلى</option>
+                            <option value="price-desc">السعر: الأعلى للأقل</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-3" id="products-grid">
+                    <!-- Products will be loaded dynamically -->
+                    <div class="spinner"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>سوبر ماركت التاج</h3>
+                    <p>وجهتكم الأولى للتسوق في عجة - جنين</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>السياسات</h3>
+                    <ul>
+                        <li><a href="privacy.html">سياسة الخصوصية</a></li>
+                        <li><a href="terms.html">الشروط والأحكام</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © 2026 سوبر ماركت التاج - عجة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let allProducts = [];
+        let currentCategory = new URLSearchParams(window.location.search).get('category');
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadProducts();
+            loadCategories();
+
+            if (currentCategory) {
+                // If URL has category, check that box
+                const checkbox = document.querySelector(`input[value="${currentCategory}"]`);
+                if (checkbox) checkbox.checked = true;
+                applyFilters();
+            }
+        });
+
+        async function loadProducts() {
+            const grid = document.getElementById('products-grid');
+            allProducts = await fetchProducts();
+
+            if (allProducts.length === 0) {
+                grid.innerHTML = '<div class="alert alert-info w-100">لا توجد منتجات متاحة حالياً.</div>';
+                return;
+            }
+
+            renderProducts(allProducts);
+        }
+
+        function renderProducts(products) {
+            const grid = document.getElementById('products-grid');
+            const countLabel = document.getElementById('products-count');
+
+            countLabel.textContent = `عرض ${products.length} منتج`;
+
+            if (products.length === 0) {
+                grid.innerHTML = '<div class="text-center w-100" style="grid-column: 1/-1;">لا توجد منتجات تطابق بحثك.</div>';
+                return;
+            }
+
+            grid.innerHTML = products.map(product => renderProductCard(product)).join('');
+        }
+
+        function loadCategories() {
+            const list = document.getElementById('category-filters');
+            // Extract unique categories
+            const categories = [...new Set(allProducts.map(p => p.category).filter(Boolean))];
+
+            list.innerHTML = `
+                <li class="filter-item">
+                    <input type="radio" name="category" value="" class="filter-checkbox" checked onchange="applyFilters()">
+                    <span>الكل</span>
+                </li>
+            ` + categories.map(cat => `
+                <li class="filter-item">
+                    <input type="radio" name="category" value="${cat}" class="filter-checkbox" onchange="applyFilters()">
+                    <span>${cat}</span>
+                </li>
+            `).join('');
+        }
+
+        function applyFilters() {
+            const selectedCategory = document.querySelector('input[name="category"]:checked')?.value;
+            const minPrice = document.getElementById('price-min').value;
+            const maxPrice = document.getElementById('price-max').value;
+
+            let filtered = allProducts;
+
+            if (selectedCategory) {
+                filtered = filtered.filter(p => p.category === selectedCategory);
+            }
+
+            if (minPrice) {
+                filtered = filtered.filter(p => p.price >= parseFloat(minPrice));
+            }
+
+            if (maxPrice) {
+                filtered = filtered.filter(p => p.price <= parseFloat(maxPrice));
+            }
+
+            renderProducts(filtered);
+        }
+
+        function sortProducts(method) {
+            let sorted = [...allProducts]; // Copy array
+            // Note: In a real app we'd sort the *current filtered list*, but for simplicity we resort all then re-filter or better yet, apply sort as part of the render pipeline.
+            // Let's improve: sort the *rendered* items? No, easier to just resort the current filtered set. 
+            // For now simplest approach: apply sort to 'allProducts' then re-apply filters.
+
+            if (method === 'price-asc') {
+                allProducts.sort((a, b) => a.price - b.price);
+            } else if (method === 'price-desc') {
+                allProducts.sort((a, b) => b.price - a.price);
+            }
+
+            applyFilters();
+        }
+    </script>
+</body>
+
+</html>

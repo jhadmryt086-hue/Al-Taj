@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد | سوبر ماركت التاج</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css"> <!-- Reusing main.css if possible or style.css -->
+    <link rel="stylesheet" href="style.css"> <!-- Inherit login styles -->
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a4d28 0%, #052614 100%);
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .form-group {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background: #b5952f;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <h2 style="color: #0a4d28;">إنشاء حساب جديد</h2>
+        <form id="register-form">
+            <div class="form-group">
+                <label>الاسم الكامل</label>
+                <input type="text" id="name" required placeholder="الاسم الثلاثي">
+            </div>
+            <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="tel" id="phone" required placeholder="059xxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="password" required placeholder="********">
+            </div>
+            <button type="submit" class="btn-login">تسجيل حساب</button>
+            <div id="msg" style="margin-top: 15px; font-size: 0.9rem;"></div>
+            <p style="margin-top: 20px;">لديك حساب؟ <a href="user-login.html"
+                    style="color: #0a4d28; font-weight: bold;">تسجيل الدخول</a></p>
+            <p><a href="index.html" style="color: #666; font-size: 0.8rem;">العودة للمتجر</a></p>
+        </form>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const msg = document.getElementById('msg');
+
+            try {
+                const res = await fetch(`${API_URL}/users/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, phone, password })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    msg.style.color = 'green';
+                    msg.textContent = 'تم إنشاء الحساب بنجاح! جاري التوجيه...';
+                    setTimeout(() => window.location.href = 'user-login.html', 1500);
+                } else {
+                    msg.style.color = 'red';
+                    msg.textContent = data.message || 'حدث خطأ';
+                }
+            } catch (err) {
+                console.error(err);
+                msg.style.color = 'red';
+                msg.textContent = 'خطأ في الاتصال';
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول الزبائن | سوبر ماركت التاج</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a4d28 0%, #052614 100%);
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .form-group {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: #0a4d28;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn-login:hover {
+            background: #083b1f;
+        }
+
+        .error-msg {
+            color: var(--danger, red);
+            display: none;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <h2 style="color: #0a4d28; margin-bottom: 10px;">أهلاً بك 👋</h2>
+        <p style="color: #666; margin-bottom: 30px;">سجل دخولك لمتابعة طلباتك</p>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="tel" id="phone" required placeholder="059xxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="password" required placeholder="********">
+            </div>
+            <button type="submit" class="btn-login">دخول</button>
+            <div id="error" class="error-msg">بيانات الدخول غير صحيحة</div>
+
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+            <p>ليس لديك حساب؟ <a href="register.html" style="color: #d4af37; font-weight: bold;">إنشاء حساب جديد</a></p>
+            <p><a href="index.html" style="color: #666; font-size: 0.8rem;">العودة للمتجر</a></p>
+        </form>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const error = document.getElementById('error');
+
+            try {
+                const res = await fetch(`${API_URL}/users/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone, password })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    localStorage.setItem('user_token', data.token);
+                    localStorage.setItem('user_info', JSON.stringify(data.user));
+                    window.location.href = 'profile.html';
+                } else {
+                    error.textContent = data.message || 'بيانات الدخول غير صحيحة';
+                    error.style.display = 'block';
+                }
+            } catch (err) {
+                console.error(err);
+                error.textContent = 'خطأ في الاتصال';
+                error.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

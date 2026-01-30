@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوبر ماركت التاج | عجة - جنين</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="glass-nav">
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>سوبر ماركت التاج</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#showroom">المعرض</a></li>
+                <li><a href="#about">عن المتجر</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-cart" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </button>
+                <button class="btn-primary">اطلب الآن</button>
+                <a href="admin.html" class="btn-admin-link"><i class="fas fa-cog"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content animate-fade">
+            <h1>أهلاً بكم في <span>سوبر ماركت التاج</span></h1>
+            <p>وجهتكم الأولى في عجة - جنين للحصول على أفضل المنتجات الطازجة والسلع الاستهلاكية بجودة استثنائية وبنظام
+                عرض عصري.</p>
+            <div class="hero-btns">
+                <a href="#showroom" class="btn-gold">تصفح المعرض</a>
+                <a href="#contact" class="btn-outline">موقعنا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features container">
+        <div class="feature-card glass">
+            <i class="fas fa-leaf"></i>
+            <h3>منتجات طازجة</h3>
+            <p>خضروات وفواكه تصلنا يومياً من خيرات بلادنا.</p>
+        </div>
+        <div class="feature-card glass">
+            <i class="fas fa-certificate"></i>
+            <h3>جودة عالية</h3>
+            <p>نختار أفضل العلامات التجارية لضمان رضاكم.</p>
+        </div>
+        <div class="feature-card glass">
+            <i class="fas fa-shipping-fast"></i>
+            <h3>خدمة مميزة</h3>
+            <p>فريقنا في خدمتكم لتسهيل عملية التسوق.</p>
+        </div>
+    </section>
+
+    <!-- Showroom Section -->
+    <section id="showroom" class="showroom container">
+        <div class="section-title">
+            <h2>معرض المنتجات</h2>
+            <div class="underline"></div>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="active">الكل</button>
+            <button>خضروات</button>
+            <button>ألبان</button>
+            <button>معلبات</button>
+            <button>منظفات</button>
+        </div>
+
+        <div class="product-grid">
+            <!-- Product cards will be dynamic or static for now -->
+            <div class="product-card glass">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=400"
+                        alt="Fresh Produce">
+                </div>
+                <div class="product-info">
+                    <h3>فواكه طازجة</h3>
+                    <p>تشكيلة واسعة من الفواكه الموسمية.</p>
+                    <button class="btn-view">عرض التفاصيل</button>
+                </div>
+            </div>
+            <div class="product-card glass">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1550583724-125581f7783b?auto=format&fit=crop&q=80&w=400"
+                        alt="Dairy">
+                </div>
+                <div class="product-info">
+                    <h3>أجبان وألبان</h3>
+                    <p>أجود أنواع الأجبان المحلية والعالمية.</p>
+                    <button class="btn-view">عرض التفاصيل</button>
+                </div>
+            </div>
+            <div class="product-card glass">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&q=80&w=400"
+                        alt="Grocery">
+                </div>
+                <div class="product-info">
+                    <h3>مواد تموينية</h3>
+                    <p>كل ما تحتاجه مائدتكم من معلبات وحبوب.</p>
+                    <button class="btn-view">عرض التفاصيل</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container text-center">
+            <div class="section-title white">
+                <h2 style="font-size: 3rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">تواصل معنا مباشرة</h2>
+                <p style="font-size: 1.3rem; margin-bottom: 30px;">نحن هنا لخدمتكم طوال أيام الأسبوع في عجة</p>
+                <div class="underline gold" style="width: 150px;"></div>
+            </div>
+
+            <div class="contact-grid-enhanced">
+                <div class="info-card-premium animate-fade">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>موقعنا</h3>
+                    <p>عجة، جنين - بجانب المسجد القديم</p>
+                </div>
+                <div class="info-card-premium animate-fade" style="animation-delay: 0.2s">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>اتصل بنا</h3>
+                    <p style="font-size: 1.5rem; font-weight: 700; color: #d4af37;">059-0000000</p>
+                </div>
+                <div class="info-card-premium animate-fade" style="animation-delay: 0.4s">
+                    <i class="fas fa-clock"></i>
+                    <h3>ساعات العمل</h3>
+                    <p>يومياً: 7:00 ص - 11:00 م</p>
+                </div>
+            </div>
+
+            <div class="social-links-enhanced">
+                <a href="#" class="social-btn fb"><i class="fab fa-facebook-f"></i> صفحتنا على فيسبوك</a>
+                <a href="#" class="social-btn wa"><i class="fab fa-whatsapp"></i> راسلنا عبر واتساب</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة التسوق</h3>
+            <button id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="cart-items" class="cart-body">
+            <!-- Items will be injected here -->
+            <div class="empty-cart-msg">السلة فارغة حالياً</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>المجموع:</span>
+                <span id="total-amount">0</span> <span>شيكل</span>
+            </div>
+            <button class="btn-checkout">إتمام الطلب</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <footer class="glass">
+        <p>جميع الحقوق محفوظة &copy; 2026 سوبر ماركت التاج - عجة</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

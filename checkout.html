@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوبر ماركت التاج | إتمام الطلب</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <style>
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .checkout-form {
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .order-summary {
+            background: var(--bg-gray);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.95rem;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: #ccc;
+            margin: var(--spacing-md) 0;
+        }
+
+        .payment-option {
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+                order: -1;
+                margin-bottom: var(--spacing-lg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span class="navbar-brand-icon">👑</span>
+                <span>سوبر ماركت التاج</span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="categories.html">التصنيفات</a></li>
+                <li><a href="products.html">المنتجات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="about.html">من نحن</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <div class="navbar-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </div>
+            </div>
+
+            <div class="navbar-toggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header" style="background: var(--bg-gray); padding: 2rem 0; margin-bottom: 2rem;">
+        <div class="container">
+            <h1>إتمام الطلب</h1>
+        </div>
+    </header>
+
+    <div class="container section-padding mb-4">
+        <div class="checkout-layout">
+            <!-- Checkout Form -->
+            <div class="checkout-form">
+                <h3 class="mb-3">بيانات التوصيل</h3>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" id="c-name" class="form-input" required placeholder="الاسم الثلاثي">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" id="c-phone" class="form-input" required placeholder="059xxxxxxx">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">منطقة التوصيل</label>
+                        <select id="c-area" class="form-select" onchange="calculateTotal()" required>
+                            <option value="">اختر المنطقة...</option>
+                            <option value="inside" data-cost="5">داخل البلد (5 شيكل)</option>
+                            <option value="outside" data-cost="15">خارج البلد / القرى المجاورة (15 شيكل)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">العنوان بالتفصيل</label>
+                        <textarea id="c-address" class="form-textarea" rows="3" required
+                            placeholder="الاسم، الشارع، معلم قريب..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 2rem;">
+                        تأكيد الطلب
+                    </button>
+                </form>
+            </div>
+
+            <div>
+                <style>
+                    .summary-card {
+                        background: white;
+                        padding: 2rem;
+                        border-radius: 20px;
+                        box-shadow: var(--shadow-lg);
+                        position: sticky;
+                        top: 100px;
+                    }
+
+                    .summary-row {
+                        display: flex;
+                        justify-content: space-between;
+                        margin-bottom: 1rem;
+                        font-size: 1.1rem;
+                    }
+
+                    .summary-total {
+                        border-top: 2px solid #eee;
+                        padding-top: 1rem;
+                        margin-top: 1rem;
+                        font-size: 1.5rem;
+                        font-weight: 800;
+                        color: var(--primary);
+                    }
+                </style>
+                <div class="summary-card">
+                    <h3 class="mb-3">ملخص الطلب</h3>
+                    <div class="summary-row">
+                        <span>المجموع الفرعي:</span>
+                        <span id="subtotal">0 ₪</span>
+                    </div>
+                    <div class="summary-row" style="color: var(--text-light);">
+                        <span>رسوم التوصيل:</span>
+                        <span id="delivery-fee">0 ₪</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>الإجمالي:</span>
+                        <span id="total-price">0 ₪</span>
+                    </div>
+                    <p style="font-size: 0.9rem; color: #666; margin-top: 1rem;">
+                        <i class="fas fa-info-circle"></i> الدفع عند الاستلام
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>جميع الحقوق محفوظة © 2026 سوبر ماركت التاج</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            calculateTotal();
+        });
+
+        function calculateTotal() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            const areaSelect = document.getElementById('c-area');
+            const deliveryCost = areaSelect.value ? parseInt(areaSelect.selectedOptions[0].dataset.cost) : 0;
+
+            document.getElementById('subtotal').textContent = subtotal + ' ₪';
+            document.getElementById('delivery-fee').textContent = deliveryCost + ' ₪';
+            document.getElementById('total-price').textContent = (subtotal + deliveryCost) + ' ₪';
+        }
+
+        document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length === 0) {
+                alert('السلة فارغة!');
+                return;
+            }
+
+            const areaSelect = document.getElementById('c-area');
+            const deliveryCost = parseInt(areaSelect.selectedOptions[0].dataset.cost);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const total = subtotal + deliveryCost;
+
+            const order = {
+                customerName: document.getElementById('c-name').value,
+                customerPhone: document.getElementById('c-phone').value,
+                address: document.getElementById('c-address').value,
+                area: areaSelect.options[areaSelect.selectedIndex].text,
+                items: cart,
+                total: total,
+                deliveryFee: deliveryCost
+            };
+
+            try {
+                // Send to backend
+                const response = await fetch('http://localhost:5000/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(order)
+                });
+
+                if (response.ok) {
+                    // WhatsApp Fallback/Confirmation
+                    const itemsList = cart.map(i => `- ${i.name} (x${i.qty})`).join('%0a');
+                    const msg = `مرحباً، أود طلب:%0aالاسم: ${order.customerName}%0aالهاتف: ${order.customerPhone}%0aالمنطقة: ${order.area}%0aالعنوان: ${order.address}%0a%0aالطلبات:%0a${itemsList}%0a%0aالتوصيل: ${deliveryCost} ₪%0aالإجمالي: ${total} ₪`;
+
+                    localStorage.removeItem('cart');
+                    window.location.href = `https://wa.me/97259xxxxxxx?text=${msg}`;
+                } else {
+                    alert('حدث خطأ في إرسال الطلب، يرجى المحاولة مرة أخرى.');
+                }
+            } catch (error) {
+                console.error(error);
+                alert('تأكد من تشغيل السيرفر!');
+            }
+        });
+    </script>
+</body>
+
+</html>

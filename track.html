@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوبر ماركت التاج | تتبع الطلب</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <style>
+        .track-container {
+            max-width: 600px;
+            margin: 4rem auto;
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .track-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: var(--radius-md);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .track-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .order-result {
+            margin-top: 2rem;
+            text-align: right;
+            border-top: 1px solid #eee;
+            padding-top: 2rem;
+        }
+
+        .order-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .status-new {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-archived {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        /* Order steps visualization */
+        .order-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            position: relative;
+        }
+
+        .order-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ddd;
+            z-index: 0;
+            transform: translateY(-50%);
+        }
+
+        .step {
+            position: relative;
+            z-index: 1;
+            background: white;
+            padding: 0 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #eee;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+        }
+
+        .step.active .step-icon {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .step.completed .step-icon {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span class="navbar-brand-icon">👑</span>
+                <span>سوبر ماركت التاج</span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="categories.html">التصنيفات</a></li>
+                <li><a href="products.html">المنتجات</a></li>
+                <li><a href="offers.html">العروض</a></li>
+                <li><a href="about.html">من نحن</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <div class="navbar-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </div>
+            </div>
+
+            <div class="navbar-toggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header" style="background: var(--bg-gray); padding: 2rem 0;">
+        <div class="container text-center">
+            <h1>تتبع حالة طلبك</h1>
+            <p style="color: #666; margin-top: 0.5rem;">أدخل رقم هاتفك لمعرفة حالة طلباتك الحالية</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="track-container">
+            <i class="fas fa-search-location" style="font-size: 3rem; color: var(--primary); margin-bottom: 2rem;"></i>
+
+            <form id="track-form">
+                <input type="tel" id="track-phone" class="track-input" placeholder="رقم الهاتف (مثال: 059xxxxxxx)"
+                    required>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">تتبع الطلب</button>
+            </form>
+
+            <div id="loading" class="hidden mt-3">
+                <i class="fas fa-spinner fa-spin"></i> جاري البحث...
+            </div>
+
+            <div id="results" class="order-result hidden">
+                <!-- Results injected here -->
+            </div>
+
+            <div id="no-orders" class="hidden mt-3" style="color: #64748b;">
+                لا توجد طلبات نشطة مرتبطة بهذا الرقم حالياً.
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>جميع الحقوق محفوظة © 2026 سوبر ماركت التاج</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        document.getElementById('track-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const phone = document.getElementById('track-phone').value.trim();
+            const loading = document.getElementById('loading');
+            const results = document.getElementById('results');
+            const noOrders = document.getElementById('no-orders');
+
+            if (!phone) return;
+
+            // UI Reset
+            results.classList.add('hidden');
+            noOrders.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            try {
+                // Since this is a public demo, we'll fetch all orders and filter client side.
+                // In production, you'd want a specific endpoint POST /api/orders/track {phone}
+                const response = await fetch(`${API_URL}/orders`);
+                const allOrders = await response.json();
+
+                // Filter by phone
+                const myOrders = allOrders.filter(o => o.customerPhone && o.customerPhone.includes(phone) && o.status !== 'archived');
+
+                loading.classList.add('hidden');
+
+                if (myOrders.length === 0) {
+                    noOrders.classList.remove('hidden');
+                } else {
+                    renderOrders(myOrders);
+                    results.classList.remove('hidden');
+                }
+
+            } catch (err) {
+                console.error(err);
+                loading.classList.add('hidden');
+                alert('حدث خطأ في الاتصال بالسيرفر');
+            }
+        });
+
+        function renderOrders(orders) {
+            const container = document.getElementById('results');
+            container.innerHTML = orders.map(o => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <strong>تاريخ الطلب:</strong> ${new Date(o.createdAt).toLocaleDateString('ar-EG')}
+                        </div>
+                        <span class="status-badge ${getStatusClass(o.status)}">${getStatusLabel(o.status)}</span>
+                    </div>
+                    <div class="flex-between">
+                        <span>الإجمالي: <strong>${o.total} ₪</strong></span>
+                        <span>عدد الأصناف: ${o.items.length}</span>
+                    </div>
+                    <div class="order-steps">
+                        <div class="step ${getStepClass(o.status, 1)}">
+                            <div class="step-icon"><i class="fas fa-clipboard-check"></i></div>
+                            <span class="step-label">تم الاستلام</span>
+                        </div>
+                        <div class="step ${getStepClass(o.status, 2)}">
+                            <div class="step-icon"><i class="fas fa-box-open"></i></div>
+                            <span class="step-label">قيد التجهيز</span>
+                        </div>
+                        <div class="step ${getStepClass(o.status, 3)}">
+                            <div class="step-icon"><i class="fas fa-shipping-fast"></i></div>
+                            <span class="step-label">خرج للتوصيل</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getStatusLabel(status) {
+            if (status === 'new') return 'جديد (بانتظار التأكيد)';
+            if (status === 'read') return 'قيد التجهيز / التوصيل'; // Mapping 'read' to generalized active status
+            return status;
+        }
+
+        function getStatusClass(status) {
+            if (status === 'new') return 'status-new';
+            return 'status-active';
+        }
+
+        // Simple step logic
+        function getStepClass(status, step) {
+            // Step 1: Always completed if order exists
+            if (step === 1) return 'completed';
+
+            // Step 2: Completed if status is NOT new (i.e. read/processing)
+            if (step === 2 && status !== 'new') return 'completed';
+
+            // Step 3: For this simple demo, we don't have a 'delivered' status yet on backend, 
+            // so we'll just show it as active if status is 'read'? Or maybe just leave it unless we add 'delivering' status.
+            // Let's assume 'read' means processing.
+            if (step === 2 && status === 'read') return 'active';
+
+            return '';
+        }
+    </script>
+</body>
+
+</html>
